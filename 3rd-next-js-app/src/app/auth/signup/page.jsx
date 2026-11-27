@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 // import { Check } from "@gravity-ui/icons";
 import {
   Button,
@@ -12,28 +13,33 @@ import {
 } from "@heroui/react";
 
 const SignUpPage = () => {
-  const onSubmit = (e) => {
+  const onSubmit = async (e) => {
     e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const userData = Object.fromEntries(formData.entries());
+
+    const { data, error } = await authClient.signUp.email(userData);
+
+    console.log("Signup =", data);
+    console.log("Error =", error);
   };
 
   return (
-    <div className="w-1/3 mx-auto flex flex-col items-center justify-center border my-20">
-      <h3>Sign Up Page</h3>
+    <div className="w-1/3 mx-auto flex flex-col items-center justify-center border my-20 py-5">
+      <h3 className="text-3xl font-bold mb-5">Sign Up Page</h3>
 
       <Form className="flex flex-col gap-4" onSubmit={onSubmit}>
-
-
-      <TextField
+        <TextField
           isRequired
           name="name"
           type="text"
           validate={(value) => {
-              if (value.length < 3) {
-                return "Name must be at least 3 characters";
-              }
-              return null;
-            }}
-          
+            if (value.length < 3) {
+              return "Name must be at least 3 characters";
+            }
+            return null;
+          }}
         >
           <Label>Name</Label>
           <Input placeholder="Type Your Name" />
@@ -81,10 +87,7 @@ const SignUpPage = () => {
           <FieldError />
         </TextField>
         <div className="flex gap-2">
-          <Button type="submit">
-           
-            Submit
-          </Button>
+          <Button type="submit">Submit</Button>
           <Button type="reset" variant="secondary">
             Reset
           </Button>

@@ -6,7 +6,8 @@ const client = new MongoClient(process.env.Auth_DB_URL);
 const db = client.db();
 
 export const auth = betterAuth({
-   emailAndPassword: { 
+
+  emailAndPassword: { 
     enabled: true, 
   }, 
   database: mongodbAdapter(db, {
