@@ -19,10 +19,20 @@ const SignUpPage = () => {
     const formData = new FormData(e.currentTarget);
     const userData = Object.fromEntries(formData.entries());
 
-    const { data, error } = await authClient.signUp.email(userData);
+    const { data, error } = await authClient.signUp.email({
+      name: userData.name,
+      email: userData.email,
+      password: userData.password,
+      callbackURL: "/",
+    });
 
-    console.log("Signup =", data);
-    console.log("Error =", error);
+    if (data) {
+      console.log("Signup successful");
+    }
+
+    if (error) {
+      alert("Signup failed:", error);
+    }
   };
 
   return (
